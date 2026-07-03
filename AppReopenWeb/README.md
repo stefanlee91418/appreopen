@@ -38,11 +38,14 @@ npm run preview  # 预览构建结果
 
 推送到 `main` 分支后，GitHub Actions 自动构建并发布 `AppReopenWeb/dist`。
 
-### 首次配置
+### 首次配置（必做，否则会 deploy 404）
 
-1. **GitHub Pages**
-   - 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
-   - Custom domain 填 `appreopen.bitack.cn`，保存后勾选 **Enforce HTTPS**
+1. 打开 https://github.com/stefanlee91418/appreopen/settings/pages
+2. **Build and deployment → Source** 选择 **GitHub Actions**（不是 Deploy from a branch）
+3. 保存后重新运行 Actions，或再 push 一次触发部署
+4. Custom domain 填 `appreopen.bitack.cn`，DNS 生效后勾选 **Enforce HTTPS**
+
+> 若仓库是 **Private**，需 GitHub Pro 才支持 Pages；公开仓库（Public）免费可用。
 
 2. **阿里云 DNS**（域名 `bitack.cn`）
    - 记录类型：`CNAME`
