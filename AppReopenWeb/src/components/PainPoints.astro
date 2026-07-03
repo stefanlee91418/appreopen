@@ -1,0 +1,19 @@
+---
+import { painPoints } from '../data/content';
+---
+
+<section class="border-b border-orange-100 bg-orange-50 px-4 py-10 sm:px-6">
+  <div class="mx-auto max-w-3xl">
+    <h2 class="mb-4 text-lg font-bold text-red-700 sm:text-xl">😤 你是不是也遇到过这些烦恼？</h2>
+    <ul class="space-y-2">
+      {
+        painPoints.map((point) => (
+          <li class="relative pl-7 text-sm text-gray-600 sm:text-base">
+            <span class="absolute left-0 font-bold text-red-500">✗</span>
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

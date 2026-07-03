@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { site } from '../data/content';
+---
+
+<BaseLayout
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '隐私政策', href: '/privacy' },
+  ]}
+>
+  <Header slot="header" />
+  <Breadcrumb items={[{ name: '首页', href: '/' }, { name: '隐私政策', href: '/privacy' }]} />
+
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold text-brand-dark">隐私政策</h1>
+    <p class="mt-2 text-gray-500">最后更新：2026 年</p>
+
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-gray-600">
+      <section>
+        <h2 class="text-lg font-bold text-brand-dark">概述</h2>
+        <p class="mt-2">
+          小应多开 / AppReopen（以下简称「本软件」）尊重并保护用户隐私。本软件的核心功能均在本地设备上完成，不收集、不上传用户的聊天记录或应用数据。
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-brand-dark">本地数据处理</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>应用副本、配置文件均存储在用户本地目录</li>
+          <li>分身应用的数据由各自应用（如微信、钉钉）按其隐私政策管理</li>
+          <li>本软件不读取、不传输分身应用内的聊天内容或文件</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-brand-dark">许可证激活</h2>
+        <p class="mt-2">激活专业版时，客户端会向许可证服务器发送以下信息：</p>
+        <ul class="mt-2 list-disc space-y-1 pl-5">
+          <li>激活码（哈希校验）</li>
+          <li>设备硬件指纹（用于绑定设备）</li>
+          <li>设备名称与应用版本号</li>
+        </ul>
+        <p class="mt-2">以上信息仅用于许可证校验，不用于其他目的。</p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-brand-dark">官网</h2>
+        <p class="mt-2">
+          本网站为静态展示页面，不收集表单数据。若通过邮件联系我们，仅用于回复你的咨询。
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-brand-dark">联系我们</h2>
+        <p class="mt-2">
+          如有隐私相关问题，请发送邮件至
+          <a href={`mailto:${site.email}`} class="text-brand-blue">{site.email}</a>
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <Footer slot="footer" />
+</BaseLayout>

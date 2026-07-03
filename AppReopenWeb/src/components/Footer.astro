@@ -1,0 +1,48 @@
+---
+import { site } from '../data/content';
+---
+
+<footer class="border-t border-gray-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <img src="/favicon.png" alt="" class="h-7 w-7 rounded-md" width="28" height="28" />
+          <span class="font-bold text-brand-dark">{site.name}</span>
+        </div>
+        <p class="mt-2 max-w-xs text-sm text-gray-500">{site.tagline}</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
+        <div>
+          <h4 class="mb-2 font-semibold text-brand-dark">产品</h4>
+          <ul class="space-y-1.5 text-gray-500">
+            <li><a href="/mac" class="no-underline hover:text-brand-blue">macOS 版</a></li>
+            <li><a href="/windows" class="no-underline hover:text-brand-blue">Windows 版</a></li>
+            <li><a href="/pricing" class="no-underline hover:text-brand-blue">定价</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mb-2 font-semibold text-brand-dark">文档</h4>
+          <ul class="space-y-1.5 text-gray-500">
+            <li><a href="/docs/install" class="no-underline hover:text-brand-blue">安装指南</a></li>
+            <li><a href="/docs/activate" class="no-underline hover:text-brand-blue">激活教程</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mb-2 font-semibold text-brand-dark">联系</h4>
+          <ul class="space-y-1.5 text-gray-500">
+            <li>
+              <a href={`mailto:${site.email}`} class="no-underline hover:text-brand-blue">{site.email}</a>
+            </li>
+            <li><a href="/privacy" class="no-underline hover:text-brand-blue">隐私政策</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 border-t border-gray-100 pt-6 text-center text-xs text-gray-400">
+      © {new Date().getFullYear()} {site.name} · v{site.version} · MIT License
+    </div>
+  </div>
+</footer>

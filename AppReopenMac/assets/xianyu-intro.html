@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=750" />
+  <title>应用多开 · Mac 多开助手</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+    .page {
+      width: 750px;
+      margin: 0 auto;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(145deg, #3a7bd5 0%, #6b3fa0 100%);
+      color: #fff;
+      padding: 48px 36px 40px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 13px;
+      letter-spacing: .5px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { opacity: .85; font-size: 28px; font-weight: 600; display: block; margin-top: 6px; }
+    .hero-sub {
+      font-size: 17px;
+      opacity: .92;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ── Pain points ── */
+    .pain {
+      padding: 36px 36px 28px;
+      background: #fff8f0;
+      border-bottom: 1px solid #ffe8cc;
+    }
+    .pain-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #c0392b;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pain-list { list-style: none; }
+    .pain-list li {
+      font-size: 16px;
+      color: #555;
+      padding: 8px 0 8px 28px;
+      position: relative;
+    }
+    .pain-list li::before {
+      content: "✗";
+      position: absolute;
+      left: 0;
+      color: #e74c3c;
+      font-weight: 700;
+    }
+
+    /* ── Solution ── */
+    .solution {
+      padding: 32px 36px;
+      text-align: center;
+      background: #fff;
+    }
+    .solution-arrow {
+      font-size: 28px;
+      color: #3a7bd5;
+      margin-bottom: 12px;
+    }
+    .solution h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #3a7bd5;
+      margin-bottom: 10px;
+    }
+    .solution p { font-size: 16px; color: #666; }
+
+    /* ── Screenshot ── */
+    .screenshot-wrap {
+      padding: 0 24px 32px;
+      background: #fff;
+    }
+    .screenshot-label {
+      text-align: center;
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .screenshot-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(58,123,213,.22), 0 2px 8px rgba(0,0,0,.08);
+      border: 1px solid #e8edf5;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      display: block;
+    }
+    .screenshot-caption {
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 12px;
+    }
+
+    /* ── Features grid ── */
+    .features {
+      padding: 36px 28px;
+      background: #f7f9fc;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 28px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      border: 1px solid #e8edf5;
+    }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1a1a2e;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: #777;
+      line-height: 1.55;
+    }
+
+    /* ── Steps ── */
+    .steps {
+      padding: 36px 28px;
+      background: #fff;
+    }
+    .step-list { list-style: none; }
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: #3a7bd5;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .step-text h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .step-text p { font-size: 14px; color: #777; }
+
+    /* ── Apps supported ── */
+    .apps {
+      padding: 32px 28px;
+      background: #f7f9fc;
+      text-align: center;
+    }
+    .app-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .app-chip {
+      background: #fff;
+      border: 1px solid #e0e8f5;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+    }
+    .app-chip.more {
+      background: #3a7bd5;
+      color: #fff;
+      border-color: #3a7bd5;
+    }
+
+    /* ── Pricing ── */
+    .pricing {
+      padding: 36px 28px;
+      background: #fff;
+    }
+    .price-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .price-card {
+      border-radius: 16px;
+      padding: 24px 18px;
+      border: 2px solid #e8edf5;
+      text-align: center;
+      position: relative;
+    }
+    .price-card.pro {
+      border-color: #3a7bd5;
+      background: linear-gradient(160deg, #f0f6ff 0%, #fff 60%);
+    }
+    .price-card .plan {
+      font-size: 14px;
+      color: #999;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .price-card.pro .plan { color: #3a7bd5; }
+    .price-card .price {
+      font-size: 32px;
+      font-weight: 900;
+      color: #1a1a2e;
+      line-height: 1;
+    }
+    .price-card .price small { font-size: 14px; font-weight: 500; color: #999; }
+    .price-card .desc {
+      font-size: 13px;
+      color: #777;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .pro-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3a7bd5;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 10px;
+      letter-spacing: .5px;
+    }
+
+    /* ── Trust ── */
+    .trust {
+      padding: 28px 36px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      text-align: center;
+    }
+    .trust-item .icon { font-size: 26px; margin-bottom: 6px; }
+    .trust-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .trust-item p { font-size: 11px; opacity: .65; line-height: 1.4; }
+
+    /* ── FAQ ── */
+    .faq {
+      padding: 36px 28px;
+      background: #f7f9fc;
+    }
+    .faq-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      border: 1px solid #e8edf5;
+    }
+    .faq-item q {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .faq-item q::before { content: "Q  "; color: #3a7bd5; }
+    .faq-item p { font-size: 13px; color: #666; line-height: 1.6; }
+
+    /* ── CTA ── */
+    .cta {
+      padding: 40px 36px 48px;
+      background: linear-gradient(145deg, #3a7bd5 0%, #6b3fa0 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .cta h2 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+    .cta p { font-size: 16px; opacity: .9; margin-bottom: 24px; line-height: 1.7; }
+    .cta-box {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-size: 15px;
+      line-height: 2;
+    }
+    .cta-box strong { font-size: 17px; }
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12px;
+      opacity: .65;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">macOS 专属 · Intel &amp; M 芯片通用</div>
+    <h1>应用多开<span>Mac 微信 / 钉钉 / QQ 多账号神器</span></h1>
+    <p class="hero-sub">一台 Mac，同时登录多个微信、钉钉账号<br>激活后即可创建分身 · 数据独立 · 不修改原版</p>
+    <div class="hero-tags">
+      <span class="hero-tag">✦ 激活后不限分身</span>
+      <span class="hero-tag">✦ 聊天记录不串</span>
+      <span class="hero-tag">✦ 3 步搞定</span>
+      <span class="hero-tag">✦ 永久使用</span>
+    </div>
+  </section>
+
+  <!-- Pain -->
+  <section class="pain">
+    <div class="pain-title">😤 你是不是也遇到过这些烦恼？</div>
+    <ul class="pain-list">
+      <li>Mac 微信只能登录一个号，工作号和生活号来回切换</li>
+      <li>钉钉、企业微信多账号管理，退出重登太麻烦</li>
+      <li>虚拟机太重，双系统太折腾，就想轻量多开</li>
+      <li>网上工具不放心，担心账号数据被上传</li>
+    </ul>
+  </section>
+
+  <!-- Solution -->
+  <section class="solution">
+    <div class="solution-arrow">↓</div>
+    <h2>应用多开，帮你一次解决</h2>
+    <p>克隆应用 + 独立 Bundle ID，每个分身各自拥有独立数据目录<br>原版应用完全不动，安全又可靠</p>
+  </section>
+
+  <!-- Screenshot -->
+  <section class="screenshot-wrap">
+    <div class="screenshot-label">— 真实界面截图 —</div>
+    <div class="screenshot-frame">
+      <img src="xianyu-screenshot.png" alt="应用多开界面截图" />
+    </div>
+    <p class="screenshot-caption">微信、QQ、钉钉、WhatsApp 一键多开，卡片式管理所有分身</p>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="section-title">六大核心优势</div>
+    <div class="section-sub">为什么众多 Mac 用户选择它</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>数据完全独立</h3>
+        <p>每个分身独立 Container 目录，聊天记录、文件互不影响，绝不串号</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3>纯本地运行</h3>
+        <p>所有操作在你电脑上完成，开源透明，数据不上传，隐私有保障</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>一键创建分身</h3>
+        <p>微信、钉钉自动检测路径，点一下就能多开，3 步完成，新手也会用</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>升级自动修复</h3>
+        <p>源应用更新后分身打不开？点「修复」重建，聊天记录完整保留</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖥</div>
+        <h3>全芯片兼容</h3>
+        <p>Intel + Apple M1/M2/M3/M4 通用，macOS 13 及以上系统均可使用</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>不碰原版应用</h3>
+        <p>副本存在 ~/Library/Application Support/AppReopen/Clones/，不出现在启动台，原版微信钉钉完全不受影响</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="section-title">3 步上手，30 秒搞定</div>
+    <div class="section-sub">比装虚拟机简单 100 倍</div>
+    <ul class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>安装并激活</h4>
+          <p>安装 App 后输入激活码，升级专业版（未激活无法创建分身）</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>创建分身</h4>
+          <p>点击「+ 新建微信分身」或「添加应用」，自动创建独立副本</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>启动使用</h4>
+          <p>点击「启动」打开分身，登录另一个账号，原版与分身同时在线</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Pricing note -->
+  <section class="pricing" style="padding: 32px 28px; background: #fff;">
+    <div class="section-title">激活说明</div>
+    <div class="section-sub">软件需激活后才能创建分身</div>
+    <div style="margin-top: 20px; background: linear-gradient(160deg, #f0f6ff 0%, #fff 60%); border: 2px solid #3a7bd5; border-radius: 16px; padding: 28px 24px; text-align: center;">
+      <div style="font-size: 14px; color: #3a7bd5; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px;">专业版 · 永久激活</div>
+      <div style="font-size: 32px; font-weight: 900; color: #1a1a2e; margin-bottom: 12px;">¥XX<small style="font-size: 14px; font-weight: 500; color: #999;"> 一机一码</small></div>
+      <div style="font-size: 14px; color: #666; line-height: 1.8;">
+        ✓ 激活后分身数量不限<br>
+        ✓ 未激活仅可浏览，无法新建分身<br>
+        ✓ 含安装包 + 激活码 + 图文教程 + 售后
+      </div>
+    </div>
+  </section>
+
+  <section class="apps">
+    <div class="section-title">支持的应用</div>
+    <div class="section-sub">预设快捷添加，也支持任意 Mac 应用</div>
+    <div class="app-row">
+      <span class="app-chip">💬 微信</span>
+      <span class="app-chip">📌 钉钉</span>
+      <span class="app-chip">🐧 QQ</span>
+      <span class="app-chip">📱 WhatsApp</span>
+      <span class="app-chip more">+ 任意 .app</span>
+    </div>
+  </section>
+
+
+  <!-- Trust -->
+  <section class="trust">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="icon">🛡</div>
+        <h4>不修改原版</h4>
+        <p>只克隆副本<br>原版安全无忧</p>
+      </div>
+      <div class="trust-item">
+        <div class="icon">🔑</div>
+        <h4>一码一机</h4>
+        <p>支持解绑转移<br>换电脑也能用</p>
+      </div>
+      <div class="trust-item">
+        <div class="icon">💬</div>
+        <h4>售后保障</h4>
+        <p>激活失败包退<br>新手包教会</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="section-title">常见问题</div>
+    <div class="section-sub">买前必看</div>
+    <div class="faq-item">
+      <q>不激活能用吗？</q>
+      <p>可以安装并浏览界面，但无法创建分身。输入激活码升级专业版后，即可不限数量创建微信、钉钉等分身。</p>
+    </div>
+    <div class="faq-item">
+      <q>聊天记录会丢失吗？</q>
+      <p>不会。每个分身数据独立存储，源应用升级后点「修复」也会保留全部聊天记录。</p>
+    </div>
+    <div class="faq-item">
+      <q>会被封号吗？</q>
+      <p>本工具仅创建独立应用副本，不修改应用内部逻辑，与正常多设备登录性质相同。请遵守平台用户协议。</p>
+    </div>
+    <div class="faq-item">
+      <q>打不开提示无法验证开发者？</q>
+      <p>前往「系统设置 → 隐私与安全性」点击「仍要打开」即可，非 App Store 应用的正常现象。</p>
+    </div>
+    <div class="faq-item">
+      <q>我的 Mac 能用吗？</q>
+      <p>支持 macOS 13 及以上，Intel 和 Apple 芯片（M1/M2/M3/M4）均可，请先确认系统版本再下单。</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>立即下单，马上多开</h2>
+    <p>付款后发送安装包 + 激活码<br>附详细图文教程，包教包会</p>
+    <div class="cta-box">
+      <strong>📦 发货内容</strong><br>
+      ① App 安装包（zip）<br>
+      ② 专业版激活码（一机一码）<br>
+      ③ 安装激活图文教程<br>
+      ④ 一对一售后指导
+    </div>
+    <p class="footer-note">
+      数字虚拟商品 · 发货后不退换<br>
+      咨询请先确认 Mac 系统版本 · v1.0 · 379454125@qq.com
+    </p>
+  </section>
+
+</div>
+</body>
+</html>

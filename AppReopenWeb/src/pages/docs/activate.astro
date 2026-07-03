@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../data/content';
+
+const activateFaq = [
+  {
+    question: '提示「设备不匹配」怎么办？',
+    answer: '激活码已绑定其他设备。请先在原设备解绑，或联系客服处理。',
+  },
+  {
+    question: '提示「无效激活码」怎么办？',
+    answer: '请检查是否完整输入 16 位字符，注意区分 0/O、1/I 等易混淆字符。',
+  },
+  {
+    question: '网络连接失败怎么办？',
+    answer: '请确认网络畅通。若使用代理或防火墙，需允许客户端访问许可证服务器。',
+  },
+];
+---
+
+<BaseLayout
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '激活教程', href: '/docs/activate' },
+  ]}
+  faq={activateFaq}
+>
+  <Header slot="header" />
+  <Breadcrumb items={[{ name: '首页', href: '/' }, { name: '激活教程', href: '/docs/activate' }]} />
+
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold text-brand-dark">激活教程</h1>
+    <p class="mt-2 text-gray-500">在客户端内完成激活，无需在网页操作</p>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-brand-dark">激活步骤</h2>
+      <ol class="mt-4 list-decimal space-y-4 pl-5 text-sm leading-relaxed text-gray-600">
+        <li>
+          <strong>获取激活码</strong> — 购买后你将收到格式为
+          <code class="rounded bg-gray-100 px-1.5 py-0.5 text-xs">XXXX-XXXX-XXXX-XXXX</code>
+          的 16 位激活码
+        </li>
+        <li>
+          <strong>打开小应多开</strong> — 点击顶部状态栏或设置中的「升级到专业版」
+        </li>
+        <li>
+          <strong>输入激活码</strong> — 粘贴或输入激活码，点击「激活」
+        </li>
+        <li>
+          <strong>完成</strong> — 激活成功后即可不限数量创建分身
+        </li>
+      </ol>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-brand-dark">许可证说明</h2>
+      <ul class="mt-4 space-y-2 text-sm text-gray-600">
+        <li>• 一码一机：首次激活时绑定当前设备硬件指纹</li>
+        <li>• 最多绑定 5 台设备，可在客户端内解绑后转移到新设备</li>
+        <li>• 激活需联网，客户端会连接许可证服务器完成校验</li>
+        <li>• 专业版永久有效，分身数量不限</li>
+      </ul>
+    </section>
+
+    <section class="mt-10" aria-labelledby="activate-faq-title">
+      <h2 id="activate-faq-title" class="text-xl font-bold text-brand-dark">常见激活问题</h2>
+      <div class="mt-4 space-y-3">
+        {
+          activateFaq.map((item) => (
+            <details class="rounded-xl border border-gray-100 bg-white">
+              <summary class="cursor-pointer px-5 py-4 text-sm font-semibold">{item.question}</summary>
+              <p class="border-t border-gray-50 px-5 py-4 text-sm text-gray-600">{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <p class="mt-10 text-sm text-gray-400">
+      激活问题请联系 <a href={`mailto:${site.email}`} class="text-brand-blue">{site.email}</a>
+    </p>
+  </article>
+
+  <Footer slot="footer" />
+</BaseLayout>

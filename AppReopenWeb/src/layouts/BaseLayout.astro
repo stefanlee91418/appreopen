@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import {
+  SEO,
+  getPageSeo,
+  normalizePath,
+  absoluteUrl,
+  buildJsonLd,
+  type FaqItem,
+  type BreadcrumbItem,
+} from '../data/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  canonical?: string;
+  noindex?: boolean;
+  faq?: FaqItem[];
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const pathname = normalizePath(Astro.url.pathname);
+const defaults = getPageSeo(pathname);
+
+const title = Astro.props.title ?? defaults.title;
+const description = Astro.props.description ?? defaults.description;
+const keywords = Astro.props.keywords ?? defaults.keywords;
+const ogType = Astro.props.ogType ?? defaults.ogType ?? 'website';
+const ogImage = Astro.props.ogImage ?? SEO.defaultImage;
+const canonical = Astro.props.canonical ?? absoluteUrl(pathname);
+const noindex = Astro.props.noindex ?? false;
+
+const jsonLdSchemas = buildJsonLd({
+  pathname,
+  seo: { title, description, keywords, ogType },
+  faq: Astro.props.faq,
+  breadcrumbs: Astro.props.breadcrumbs,
+});
+---
+
+<!doctype html>
+<html lang={SEO.language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={SEO.author} />
+    <meta name="generator" content={Astro.generator} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    )}
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={SEO.language} href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta name="renderer" content="webkit" />
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta name="mobile-agent" content={`format=html5; url=${canonical}`} />
+    <meta name="format-detection" content="telephone=no, email=no" />
+
+    <meta property="og:locale" content={SEO.locale} />
+    <meta property="og:site_name" content={SEO.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteUrl(ogImage)} />
+    <meta property="og:image:alt" content={`${SEO.siteName} — ${description.slice(0, 80)}`} />
+
+    <meta name="twitter:card" content={SEO.twitterCard} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl(ogImage)} />
+
+    {SEO.baiduVerification && (
+      <meta name="baidu-site-verification" content={SEO.baiduVerification} />
+    )}
+    {SEO.googleVerification && (
+      <meta name="google-site-verification" content={SEO.googleVerification} />
+    )}
+
+    {
+      jsonLdSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <slot name="header" />
+    <main class="flex-1" id="main-content">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

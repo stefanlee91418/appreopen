@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site, downloadLinks, macRequirements, winRequirements } from '../../data/content';
+---
+
+<BaseLayout
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '安装指南', href: '/docs/install' },
+  ]}
+>
+  <Header slot="header" />
+  <Breadcrumb items={[{ name: '首页', href: '/' }, { name: '安装指南', href: '/docs/install' }]} />
+
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6" itemscope itemtype="https://schema.org/HowTo">
+    <meta itemprop="name" content="小应多开安装指南" />
+    <h1 class="text-3xl font-extrabold text-brand-dark">安装指南</h1>
+    <p class="mt-2 text-gray-500">按平台选择对应安装方式，下载后即可开始使用</p>
+
+    <section class="mt-10" id="macos" itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+      <meta itemprop="name" content="安装 macOS 版" />
+      <h2 class="flex items-center gap-2 text-xl font-bold text-brand-dark">
+        <span aria-hidden="true">🍎</span> macOS 版
+      </h2>
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-gray-600" itemprop="text">
+        <p><strong>环境要求：</strong>{macRequirements.join('；')}</p>
+        <ol class="list-decimal space-y-3 pl-5">
+          <li>
+            <a href={downloadLinks.mac} class="text-brand-blue no-underline hover:underline" rel="noopener">
+              下载 macOS 安装包
+            </a>
+            并解压
+          </li>
+          <li>将 <code class="rounded bg-gray-100 px-1.5 py-0.5 text-xs">AppReopen.app</code> 拖入「应用程序」文件夹（或任意位置）</li>
+          <li>首次打开若提示「无法验证开发者」，前往「系统设置 → 隐私与安全性」点击「仍要打开」</li>
+          <li>启动小应多开，添加微信或钉钉，然后<a href="/docs/activate" class="text-brand-blue no-underline hover:underline">激活专业版</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mt-12" id="windows" itemprop="step" itemscope itemtype="https://schema.org/HowToStep">
+      <meta itemprop="name" content="安装 Windows 版" />
+      <h2 class="flex items-center gap-2 text-xl font-bold text-brand-dark">
+        <span aria-hidden="true">🪟</span> Windows 版
+        <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">实验性</span>
+      </h2>
+      <div class="mt-4 space-y-4 text-sm leading-relaxed text-gray-600" itemprop="text">
+        <p><strong>环境要求：</strong>{winRequirements.slice(0, 2).join('；')}</p>
+        <ol class="list-decimal space-y-3 pl-5">
+          <li>下载 Windows 安装包（联系客服或关注版本更新获取）</li>
+          <li>运行安装程序，按提示完成安装</li>
+          <li>若多开失败，尝试右键「以管理员身份运行」</li>
+          <li>添加微信到列表，点击多开即可</li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="mt-10 text-sm text-gray-400">
+      需要帮助？发送邮件至 <a href={`mailto:${site.email}`} class="text-brand-blue">{site.email}</a>
+    </p>
+  </article>
+
+  <Footer slot="footer" />
+</BaseLayout>

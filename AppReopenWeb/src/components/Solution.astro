@@ -1,0 +1,19 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'AppReopen，帮你一次解决',
+  description = '克隆应用 + 独立身份标识，每个分身各自拥有独立数据目录<br class="hidden sm:inline" />原版应用完全不动，安全又可靠',
+} = Astro.props;
+---
+
+<section class="bg-white px-4 py-10 text-center sm:px-6">
+  <div class="mx-auto max-w-2xl">
+    <div class="mb-3 text-2xl text-brand-blue">↓</div>
+    <h2 class="text-2xl font-extrabold text-brand-blue sm:text-3xl">{title}</h2>
+    <p class="mt-3 text-base text-gray-600 sm:text-lg" set:html={description} />
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+interface Props {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  tags?: string[];
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  badge = '跨平台 · macOS & Windows',
+  title,
+  subtitle,
+  description,
+  tags = [],
+  primaryHref = '/pricing',
+  primaryLabel = '获取专业版',
+  secondaryHref = '/mac',
+  secondaryLabel = '了解更多',
+} = Astro.props;
+---
+
+<section class="bg-gradient-to-br from-brand-blue to-brand-purple px-4 py-16 text-center text-white sm:px-6 sm:py-20">
+  <div class="mx-auto max-w-3xl">
+    {
+      badge && (
+        <span class="mb-4 inline-block rounded-full border border-white/35 bg-white/15 px-4 py-1 text-xs font-medium tracking-wide sm:text-sm">
+          {badge}
+        </span>
+      )
+    }
+    <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+      {title}
+      {
+        subtitle && (
+          <span class="mt-2 block text-xl font-semibold opacity-90 sm:text-2xl">{subtitle}</span>
+        )
+      }
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed opacity-90 sm:text-lg" set:html={description} />
+    {
+      tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap justify-center gap-2">
+          {
+            tags.map((tag) => (
+              <span class="rounded-lg bg-white/15 px-3 py-1.5 text-sm font-medium">✦ {tag}</span>
+            ))
+          }
+        </div>
+      )
+    }
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href={primaryHref}
+        class="rounded-xl bg-white px-6 py-3 text-sm font-bold text-brand-blue no-underline shadow-lg transition hover:bg-white/90 sm:text-base"
+      >
+        {primaryLabel}
+      </a>
+      <a
+        href={secondaryHref}
+        class="rounded-xl border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white no-underline transition hover:bg-white/20 sm:text-base"
+      >
+        {secondaryLabel}
+      </a>
+    </div>
+  </div>
+</section>

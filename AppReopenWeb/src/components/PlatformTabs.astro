@@ -1,0 +1,41 @@
+---
+import { macRequirements, winRequirements } from '../data/content';
+---
+
+<section class="bg-white px-4 py-12 sm:px-6">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="text-center text-2xl font-extrabold text-brand-dark sm:text-3xl">选择你的平台</h2>
+    <p class="mt-1 text-center text-sm text-gray-400">同一许可证体系，macOS 与 Windows 分别安装</p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <a
+        href="/mac"
+        class="group rounded-2xl border border-gray-100 bg-slate-50 p-6 no-underline transition hover:border-brand-blue hover:shadow-lg hover:shadow-brand-blue/10"
+      >
+        <div class="mb-3 text-3xl">🍎</div>
+        <h3 class="text-lg font-bold text-brand-dark group-hover:text-brand-blue">macOS 版</h3>
+        <p class="mt-2 text-sm text-gray-500">克隆 .app + 独立 Bundle ID，成熟稳定</p>
+        <ul class="mt-4 space-y-1 text-xs text-gray-400">
+          {macRequirements.map((r) => <li>• {r}</li>)}
+        </ul>
+        <span class="mt-4 inline-block text-sm font-semibold text-brand-blue">了解详情 →</span>
+      </a>
+
+      <a
+        href="/windows"
+        class="group rounded-2xl border border-gray-100 bg-slate-50 p-6 no-underline transition hover:border-brand-blue hover:shadow-lg hover:shadow-brand-blue/10"
+      >
+        <div class="mb-3 flex items-center gap-2">
+          <span class="text-3xl">🪟</span>
+          <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">实验性</span>
+        </div>
+        <h3 class="text-lg font-bold text-brand-dark group-hover:text-brand-blue">Windows 版</h3>
+        <p class="mt-2 text-sm text-gray-500">Mutex 多开微信，Tauri + Rust 轻量实现</p>
+        <ul class="mt-4 space-y-1 text-xs text-gray-400">
+          {winRequirements.map((r) => <li>• {r}</li>)}
+        </ul>
+        <span class="mt-4 inline-block text-sm font-semibold text-brand-blue">了解详情 →</span>
+      </a>
+    </div>
+  </div>
+</section>

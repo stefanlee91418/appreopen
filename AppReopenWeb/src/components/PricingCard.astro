@@ -1,0 +1,44 @@
+---
+import { pricing, site } from '../data/content';
+
+interface Props {
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+---
+
+<section class="bg-white px-4 py-12 sm:px-6" id="pricing">
+  <div class="mx-auto max-w-lg">
+    <h2 class="text-center text-2xl font-extrabold text-brand-dark sm:text-3xl">激活说明</h2>
+    <p class="mt-1 text-center text-sm text-gray-400">软件需激活后才能创建分身</p>
+
+    <div class="relative mt-8 overflow-hidden rounded-2xl border-2 border-brand-blue bg-gradient-to-b from-blue-50 to-white p-8 text-center">
+      <div class="text-sm font-bold tracking-wide text-brand-blue">{pricing.plan}</div>
+      <div class="mt-2 text-4xl font-black text-brand-dark">
+        {pricing.price}
+        <small class="text-sm font-medium text-gray-400"> {pricing.unit}</small>
+      </div>
+      <ul class="mt-5 space-y-2 text-left text-sm text-gray-600">
+        {
+          pricing.perks.map((perk) => (
+            <li class="flex gap-2">
+              <span class="text-brand-blue">✓</span>
+              {perk}
+            </li>
+          ))
+        }
+      </ul>
+      {
+        showCta && (
+          <a
+            href="https://h5.m.goofish.com/item?id=1060219562394"
+            class="mt-6 inline-block rounded-xl bg-brand-blue px-8 py-3 text-sm font-bold text-white no-underline transition hover:bg-brand-blue/90"
+          >
+            立即购买
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

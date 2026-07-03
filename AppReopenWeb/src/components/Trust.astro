@@ -1,0 +1,17 @@
+---
+import { trustItems } from '../data/content';
+---
+
+<section class="bg-brand-dark px-4 py-10 text-white sm:px-6">
+  <div class="mx-auto grid max-w-4xl grid-cols-1 gap-6 text-center sm:grid-cols-3">
+    {
+      trustItems.map((item) => (
+        <div>
+          <div class="text-2xl">{item.icon}</div>
+          <h3 class="mt-2 text-sm font-bold">{item.title}</h3>
+          <p class="mt-1 whitespace-pre-line text-xs opacity-65">{item.description}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import type { BreadcrumbItem } from '../data/seo';
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 1 && (
+    <nav aria-label="面包屑导航" class="border-b border-gray-100 bg-white px-4 py-2.5 sm:px-6">
+      <ol class="mx-auto flex max-w-3xl flex-wrap items-center gap-1 text-sm text-gray-500">
+        {
+          items.map((item, index) => (
+            <li class="flex items-center gap-1">
+              {index > 0 && <span aria-hidden="true" class="text-gray-300">/</span>}
+              {
+                index < items.length - 1 ? (
+                  <a href={item.href} class="text-gray-500 no-underline hover:text-brand-blue">
+                    {item.name}
+                  </a>
+                ) : (
+                  <span class="font-medium text-brand-dark" aria-current="page">
+                    {item.name}
+                  </span>
+                )
+              }
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  )
+}

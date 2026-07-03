@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppReopen</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>AppReopen</h1>
+        <p class="subtitle">Windows 微信多开 POC</p>
+      </header>
+
+      <section class="card">
+        <h2>微信安装</h2>
+        <div id="wechat-info" class="muted">检测中…</div>
+        <button id="btn-add-wechat" type="button">添加到列表</button>
+      </section>
+
+      <section class="card">
+        <h2>应用列表</h2>
+        <ul id="profile-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>日志</h2>
+        <pre id="log"></pre>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import { steps } from '../data/content';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+
+const {
+  title = '3 步上手，30 秒搞定',
+  subtitle = '比装虚拟机简单 100 倍',
+} = Astro.props;
+---
+
+<section class="bg-white px-4 py-12 sm:px-6">
+  <div class="mx-auto max-w-2xl">
+    <h2 class="text-center text-2xl font-extrabold text-brand-dark sm:text-3xl">{title}</h2>
+    <p class="mt-1 text-center text-sm text-gray-400">{subtitle}</p>
+    <ol class="mt-8 space-y-0">
+      {
+        steps.map((step, i) => (
+          <li class="flex gap-4 border-b border-gray-100 py-5 last:border-0">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-blue text-sm font-extrabold text-white">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="font-bold text-brand-dark">{step.title}</h3>
+              <p class="mt-1 text-sm text-gray-500">{step.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

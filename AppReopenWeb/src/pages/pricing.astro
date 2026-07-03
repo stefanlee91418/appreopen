@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PricingCard from '../components/PricingCard.astro';
+import Trust from '../components/Trust.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<BaseLayout>
+  <Header slot="header" />
+
+  <section class="bg-gradient-to-br from-brand-blue to-brand-purple px-4 py-14 text-center text-white sm:px-6">
+    <div class="mx-auto max-w-2xl">
+      <h1 class="text-3xl font-extrabold sm:text-4xl">简单透明的定价</h1>
+      <p class="mt-3 opacity-90">一次激活，永久使用。未激活可安装浏览，创建分身需专业版。</p>
+    </div>
+  </section>
+
+  <PricingCard showCta={true} />
+
+  <section class="bg-white px-4 py-10 sm:px-6">
+    <div class="mx-auto max-w-2xl">
+      <h2 class="text-center text-xl font-bold text-brand-dark">免费版 vs 专业版</h2>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-gray-100">
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="px-4 py-3 text-left font-semibold text-gray-500">功能</th>
+              <th class="px-4 py-3 text-center font-semibold text-gray-500">未激活</th>
+              <th class="px-4 py-3 text-center font-semibold text-brand-blue">专业版</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-50">
+            <tr>
+              <td class="px-4 py-3">安装与浏览</td>
+              <td class="px-4 py-3 text-center text-green-600">✓</td>
+              <td class="px-4 py-3 text-center text-green-600">✓</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">创建分身</td>
+              <td class="px-4 py-3 text-center text-gray-300">—</td>
+              <td class="px-4 py-3 text-center text-green-600">不限</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">绑定设备数</td>
+              <td class="px-4 py-3 text-center">1</td>
+              <td class="px-4 py-3 text-center">最多 5 台</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">解绑转移</td>
+              <td class="px-4 py-3 text-center text-gray-300">—</td>
+              <td class="px-4 py-3 text-center text-green-600">✓</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3">售后支持</td>
+              <td class="px-4 py-3 text-center text-gray-300">—</td>
+              <td class="px-4 py-3 text-center text-green-600">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Trust />
+  <FAQ />
+  <CTA />
+  <Footer slot="footer" />
+</BaseLayout>

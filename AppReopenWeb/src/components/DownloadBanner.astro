@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  platform: 'mac' | 'windows';
+}
+
+const { href, label, platform } = Astro.props;
+const icon = platform === 'mac' ? '🍎' : '🪟';
+---
+
+<section class="border-y border-gray-100 bg-white px-4 py-8 sm:px-6">
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
+    <div class="text-center sm:text-left">
+      <span class="text-2xl">{icon}</span>
+      <h2 class="mt-1 text-lg font-bold text-brand-dark">下载 {label}</h2>
+      <p class="text-sm text-gray-500">获取最新安装包，详见各平台文档</p>
+    </div>
+    <a
+      href={href}
+      class="rounded-xl bg-brand-blue px-6 py-3 text-sm font-bold text-white no-underline transition hover:bg-brand-blue/90"
+    >
+      立即免费下载
+    </a>
+  </div>
+</section>

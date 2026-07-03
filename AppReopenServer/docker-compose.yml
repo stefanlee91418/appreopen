@@ -1,0 +1,12 @@
+services:
+  license-server:
+    build: .
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./data:/app/data
+      - ./keys:/app/keys:ro
+    environment:
+      - PORT=8787
+      - APPREOPEN_SERVER_ROOT=/app
+    restart: unless-stopped

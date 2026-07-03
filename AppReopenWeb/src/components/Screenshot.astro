@@ -1,0 +1,30 @@
+---
+interface Props {
+  caption?: string;
+  src?: string;
+  alt?: string;
+}
+
+const {
+  caption = '微信、WhatsApp 一键多开，卡片式管理所有分身',
+  src = '/screenshots/macos-app.png',
+  alt = '小应多开 AppReopen macOS 界面截图：微信 WhatsApp 多开分身管理',
+} = Astro.props;
+---
+
+<section class="bg-white px-4 pb-12 sm:px-6">
+  <div class="mx-auto max-w-5xl">
+    <p class="mb-3 text-center text-xs tracking-widest text-gray-400 sm:text-sm">— 真实界面截图 —</p>
+    <div class="overflow-hidden rounded-2xl border border-gray-100 shadow-xl shadow-brand-blue/10">
+      <img
+        src={src}
+        alt={alt}
+        class="block w-full"
+        loading="lazy"
+        width="1440"
+        height="900"
+      />
+    </div>
+    <p class="mt-3 text-center text-xs text-gray-400 sm:text-sm">{caption}</p>
+  </div>
+</section>

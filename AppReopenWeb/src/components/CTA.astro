@@ -1,0 +1,45 @@
+---
+import { site } from '../data/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '立即获取，马上多开',
+  description = '付款后发送安装包 + 激活码<br class="hidden sm:inline" />附详细图文教程，包教包会',
+} = Astro.props;
+---
+
+<section class="bg-gradient-to-br from-brand-blue to-brand-purple px-4 py-14 text-center text-white sm:px-6">
+  <div class="mx-auto max-w-xl">
+    <h2 class="text-2xl font-extrabold sm:text-3xl">{title}</h2>
+    <p class="mt-3 text-base opacity-90" set:html={description} />
+    <div class="mt-6 rounded-2xl border border-white/30 bg-white/15 p-6 text-left text-sm leading-loose">
+      <strong class="text-base">📦 发货内容</strong><br />
+      ① App 安装包<br />
+      ② 专业版激活码（一机一码）<br />
+      ③ 安装激活图文教程<br />
+      ④ 一对一售后指导
+    </div>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a
+        href="/pricing"
+        class="rounded-xl bg-white px-6 py-3 text-sm font-bold text-brand-blue no-underline shadow-lg hover:bg-white/90"
+      >
+        查看定价
+      </a>
+      <a
+        href={`mailto:${site.email}?subject=AppReopen 购买咨询`}
+        class="rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white no-underline hover:bg-white/10"
+      >
+        联系客服
+      </a>
+    </div>
+    <p class="mt-6 text-xs opacity-65">
+      数字虚拟商品 · 发货后不退换<br />
+      咨询请先确认系统版本 · v{site.version} · {site.email}
+    </p>
+  </div>
+</section>

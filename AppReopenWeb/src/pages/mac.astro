@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Solution from '../components/Solution.astro';
+import Screenshot from '../components/Screenshot.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Steps from '../components/Steps.astro';
+import DownloadBanner from '../components/DownloadBanner.astro';
+import AppsSupported from '../components/AppsSupported.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { macFeatures, heroTags, downloadLinks } from '../data/content';
+import { SEO } from '../data/seo';
+
+const macFaq = [
+  {
+    question: '不激活能用吗？',
+    answer: '可以安装并浏览界面，但无法创建分身。输入激活码升级专业版后，即可不限数量创建分身。',
+  },
+  {
+    question: '聊天记录会丢失吗？',
+    answer: '不会。每个分身数据独立存储在 ~/Library/Containers/ 下，源应用升级后点「更新」也会保留全部聊天记录。',
+  },
+  {
+    question: '打不开提示无法验证开发者？',
+    answer: '前往「系统设置 → 隐私与安全性」点击「仍要打开」即可，非 App Store 应用的正常现象。',
+  },
+  {
+    question: '我的 Mac 能用吗？',
+    answer: '支持 macOS 14.0 及以上，Intel 和 Apple 芯片（M1/M2/M3/M4）均可。',
+  },
+];
+---
+
+<BaseLayout ogImage={SEO.screenshot} faq={macFaq}>
+  <Header slot="header" />
+  <Hero
+    badge="macOS 专属 · Intel & M 芯片通用"
+    title="Mac 应用多开"
+    subtitle="克隆 .app · 独立 Bundle ID"
+    description="每个分身拥有独立 Container 数据目录<br class='hidden sm:inline' />不修改原版微信钉钉，安全可靠"
+    tags={heroTags}
+    secondaryHref="/docs/install"
+    secondaryLabel="安装指南"
+  />
+  <Solution
+    title="Bundle ID 克隆，macOS 原生多开"
+    description="复制源应用到用户目录，修改 CFBundleIdentifier 并本地重签名<br class='hidden sm:inline' />macOS 将每个副本视为独立应用，各自拥有登录状态"
+  />
+  <Screenshot caption="微信、WhatsApp 一键多开，卡片式管理所有分身" />
+  <FeatureGrid title="macOS 核心优势" subtitle="成熟稳定，众多 Mac 用户的选择" features={macFeatures} />
+  <DownloadBanner href={downloadLinks.mac} label="macOS 版" platform="mac" />
+  <Steps />
+  <AppsSupported subtitle="预设快捷添加，也支持任意 Mac .app 应用" extraLabel="+ 任意 .app" />
+  <FAQ items={macFaq} />
+  <CTA />
+  <Footer slot="footer" />
+</BaseLayout>
