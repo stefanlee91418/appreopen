@@ -1,11 +1,10 @@
 name: Deploy AppReopenWeb
 
+# Astro 静态站部署，不要用 jekyll-gh-pages.yml
+
 on:
   push:
     branches: [main, master]
-    paths:
-      - 'AppReopenWeb/**'
-      - '.github/workflows/deploy-web.yml'
   workflow_dispatch:
 
 permissions:
@@ -33,11 +32,12 @@ jobs:
         working-directory: AppReopenWeb
         run: npm ci
 
-      - name: Build
+      - name: Build Astro site
         working-directory: AppReopenWeb
         run: npm run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: AppReopenWeb/dist
 
@@ -48,5 +48,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4

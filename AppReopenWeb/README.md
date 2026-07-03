@@ -38,12 +38,16 @@ npm run preview  # 预览构建结果
 
 推送到 `main` 分支后，GitHub Actions 自动构建并发布 `AppReopenWeb/dist`。
 
-### 首次配置（必做，否则会 deploy 404）
+### 首次配置（必做，否则会 deploy 404 或 Jekyll 报错）
+
+**不要用 `jekyll-gh-pages.yml`** — 本站是 Astro 项目，Jekyll 无法构建 `.astro` 文件。
 
 1. 打开 https://github.com/stefanlee91418/appreopen/settings/pages
-2. **Build and deployment → Source** 选择 **GitHub Actions**（不是 Deploy from a branch）
-3. 保存后重新运行 Actions，或再 push 一次触发部署
-4. Custom domain 填 `appreopen.bitack.cn`，DNS 生效后勾选 **Enforce HTTPS**
+2. **Build and deployment → Source** 选择 **GitHub Actions**
+3. 若仓库里有 `jekyll-gh-pages.yml` workflow，到 Actions 页或 `.github/workflows/` **删除它**
+4. 在 Pages 设置中选择 workflow：**Deploy AppReopenWeb**（不是 Jekyll）
+5. 到 Actions → **Deploy AppReopenWeb** → **Run workflow** 手动触发一次
+6. Custom domain 填 `appreopen.bitack.cn`，DNS 生效后勾选 **Enforce HTTPS**
 
 > 若仓库是 **Private**，需 GitHub Pro 才支持 Pages；公开仓库（Public）免费可用。
 
